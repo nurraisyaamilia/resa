@@ -87,6 +87,24 @@
                                 </select>
                             </div>
 
+                            <!--FITUR BARU: DYNAMIC INPUT DENGAN TOMBOL TAMBAH-->
+                            <div class="form-group">
+                                <label>Link Website Acuan / Referensi Desain Anda:</label>
+                                <p style="font-size: 0.84rem; color: #666; margin-bottom: 8px;">
+                                    punya contoh website yang anda sukai? klik tombol tambah jika memiliki lebih dari 1 tautan acuan.
+                                </p>
+
+                                <!--Wadah Penampung Elemen Inputan yang ditambahkan JS-->
+                                <div id="wadah-referensi">
+                                    <div class="dynamic-input-row" id="referensi-row-1">
+                                        <input type="url" name="referensi_link[]" placeholder="[link bermasalah akan dihapus]"
+                                        class="input-dynamic">
+                                    </div>
+                                </div>
+                                <!--Tombol Pemicu JavaScript tambahinputlink()-->
+                                <button type="button" class="btn-tambah" 
+                                onclick="tambahInputLink()">+ Tambah Link Acuan Lain </button>
+                            </div>
 
                             <div class="form-group">
                                 <label>Layanan Tambahan (Add-Ons):</label>
@@ -129,6 +147,7 @@
                         </div>
                     </form>
                 </div>
+                 
                 <!-- Bagian Informasi Alamat & Peta Studio -->
                 <aside class="contact-info-card">
                     <h3>Kantor & Studio Operasional</h3>
@@ -168,6 +187,7 @@
             <p>&copy; 2026 Poliban DigiCraft Studio - Hak Cipta Dilindungi Undang-undang.</p>
         </div>
     </footer>
+    <script src="script.js"></script>
 </body>
 
 </html>

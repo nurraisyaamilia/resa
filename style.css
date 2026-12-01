@@ -258,7 +258,7 @@ footer {
 }
 
 /*1. Wadah Dua Kolom (Layout Form & Info Studio)*/
-.contact-wrapper{
+.contact-wrapper {
     display: flex;
     flex-wrap: wrap;
     gap: 30px;
