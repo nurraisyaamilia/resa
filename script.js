@@ -75,3 +75,47 @@ function hapusInputLink(rowId) {
     }
 }
 
+
+
+
+
+
+
+
+// 1. Smooth scroll saat klik link navigasi atau tombol anchor (#...)
+document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+  anchor.addEventListener("click", function (e) {
+    const targetId = this.getAttribute("href");
+    if (targetId && targetId.length > 1) {
+      const targetElement = document.querySelector(targetId);
+      if (targetElement) {
+        e.preventDefault();
+        targetElement.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  });
+});
+
+// 2. Tangkap pilihan paket saat tombol "Pilih Paket ..." diklik
+const paketButtons = document.querySelectorAll(".pricing-card .btn");
+const kontakSection = document.getElementById("kontak");
+
+paketButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".pricing-card");
+    const namaPaket = card ? card.querySelector("h3")?.textContent.trim() : "Paket";
+    const hargaPaket = card ? card.querySelector(".price")?.textContent.trim() : "";
+
+    if (kontakSection) {
+      let infoPilihan = document.getElementById("info-paket-dipilih");
+      if (!infoPilihan) {
+        infoPilihan = document.createElement("p");
+        infoPilihan.id = "info-paket-dipilih";
+        infoPilihan.style.marginTop = "0.5rem";
+        infoPilihan.style.fontWeight = "600";
+        kontakSection.querySelector(".footer-content")?.appendChild(infoPilihan);
+      }
+      infoPilihan.textContent = `Paket dipilih: ${namaPaket} (${hargaPaket})`;
+    }
+  });
+});
